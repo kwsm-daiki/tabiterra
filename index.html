@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Tabiterra</title>
+<meta name="description" content="行った都道府県を塗る、自分専用の地図">
+<meta name="theme-color" content="#faf6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18120f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-title" content="Tabiterra">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css?v=1">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 18"/></symbol>
+  <symbol id="i-whole" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+</svg>
+
+<header class="top">
+  <h1 class="brand">Tabiterra</h1>
+  <button type="button" id="sync" class="sync" data-state="none"><span class="dot"></span><span id="syncText">未設定</span></button>
+  <button type="button" id="gear" class="icon-btn" aria-label="設定"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<div id="banner" class="banner" hidden>
+  <p id="bannerText"></p>
+  <button type="button" id="bannerAct" class="link-btn"></button>
+  <button type="button" id="bannerClose" class="icon-btn small" aria-label="閉じる"><svg><use href="#i-x"/></svg></button>
+</div>
+
+<section class="stats" aria-label="行った県の数">
+  <p class="total"><span class="total-label">行った県</span> <b id="total">0</b><span class="of"> / 47</span></p>
+  <div id="chips" class="chips" role="list"></div>
+  <p id="hint" class="hint" hidden>県を押すと、旅行の記録が出ます</p>
+</section>
+
+<main id="mapwrap" class="mapwrap">
+  <div id="map" class="map" aria-label="日本地図"></div>
+  <button type="button" id="whole" class="whole" hidden><svg><use href="#i-whole"/></svg>全体</button>
+  <div id="tip" class="tip" hidden></div>
+  <div id="pick" class="pick" hidden></div>
+</main>
+
+<nav class="bottom">
+  <button type="button" id="openList" class="bar-btn"><svg><use href="#i-list"/></svg>県の一覧</button>
+  <button type="button" id="openExport" class="bar-btn"><svg><use href="#i-image"/></svg>画像にする</button>
+</nav>
+
+<div id="sheet" class="sheet" data-state="closed" aria-hidden="true">
+  <div id="handle" class="handle"><span></span></div>
+  <div id="sheetBody" class="sheet-body"></div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="notice" class="notice" hidden>新しい版があります（開き直すと変わります）</div>
+
+<script src="./logic.js?v=1"></script>
+<script src="./app.js?v=1"></script>
+</body>
+</html>
