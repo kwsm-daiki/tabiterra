@@ -3,7 +3,7 @@
 "use strict";
 (function () {
   const L = window.TabiLogic;
-  const VERSION = "2";
+  const VERSION = "3";
   const isDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   const API = isDev ? location.origin + "/api" : "https://api.github.com";
   const K_DATA = "tabiterra:data", K_SET = "tabiterra:settings", K_UI = "tabiterra:ui";

@@ -21,12 +21,12 @@
 
   const t = (s) => { const v = Date.parse(s || ""); return isNaN(v) ? 0 : v; };
 
-  // 旅行ノートからの段階（その県の旅行のいちばん高い段階）。なければ null
+  // 旅行ノートからの段階（その県の旅行のいちばん高い段階。「通っただけ」も入る）。なければ null
   function autoLevel(code, trips) {
     let best = null;
     for (const trip of trips || []) {
       const v = trip && trip.prefs && trip.prefs[code];
-      if ((v === "stay" || v === "play") && (!best || RANK[v] > RANK[best])) best = v;
+      if ((v === "stay" || v === "play" || v === "pass") && (!best || RANK[v] > RANK[best])) best = v;
     }
     return best;
   }
